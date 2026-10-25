@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
-
-const ICON_OPTIONS = ['🌌', '👾', '🌊', '📼', '👕', '⚡', '💎', '🎸'];
+import {
+  PlusCircleIcon,
+  PlusIcon,
+  ExclamationTriangleIcon,
+  CheckCircleIcon,
+} from '@heroicons/react/24/outline';
+import { ICON_OPTIONS } from '../data/iconOptions';
 
 function ProductForm({ onAddProduct }) {
   const [formData, setFormData] = useState({
@@ -10,7 +15,7 @@ function ProductForm({ onAddProduct }) {
     stock: '',
     editionBadge: 'Limited Edition',
     description: '',
-    icon: '🌌',
+    icon: 'disc',
   });
 
   const [formError, setFormError] = useState('');
@@ -77,7 +82,7 @@ function ProductForm({ onAddProduct }) {
       stock: '',
       editionBadge: 'Limited Edition',
       description: '',
-      icon: '🌌',
+      icon: 'disc',
     });
     setFormError('');
     setSuccessMessage(`Berhasil menambahkan "${newProduct.name}" ke katalog!`);
@@ -90,7 +95,8 @@ function ProductForm({ onAddProduct }) {
         <div className="form-title-wrap">
           <span className="badge-tag">Entitas Data: Produk</span>
           <h2 id="form-heading" className="form-title">
-            ➕ Tambah Produk Merchandise
+            <PlusCircleIcon className="form-title-icon" />
+            <span>Tambah Produk Merchandise</span>
           </h2>
           <p className="form-subtitle">
             Input controlled component untuk menambah entitas rilisan fisik atau apparel artis ONE 'O ONES.
@@ -100,14 +106,14 @@ function ProductForm({ onAddProduct }) {
 
       {formError && (
         <div className="alert alert-error" role="alert">
-          <span className="alert-icon">⚠️</span>
+          <ExclamationTriangleIcon className="alert-svg-icon" />
           <span>{formError}</span>
         </div>
       )}
 
       {successMessage && (
         <div className="alert alert-success" role="status">
-          <span className="alert-icon">✨</span>
+          <CheckCircleIcon className="alert-svg-icon" />
           <span>{successMessage}</span>
         </div>
       )}
@@ -205,17 +211,20 @@ function ProductForm({ onAddProduct }) {
           <div className="form-group col-span-2">
             <label className="form-label">Pilih Simbol Visual Rilisan:</label>
             <div className="icon-selector">
-              {ICON_OPTIONS.map((ico) => (
-                <button
-                  type="button"
-                  key={ico}
-                  className={`icon-choice-btn ${formData.icon === ico ? 'selected' : ''}`}
-                  onClick={() => setFormData((prev) => ({ ...prev, icon: ico }))}
-                  title={`Pilih ikon ${ico}`}
-                >
-                  {ico}
-                </button>
-              ))}
+              {ICON_OPTIONS.map((opt) => {
+                const IconComponent = opt.Icon;
+                return (
+                  <button
+                    type="button"
+                    key={opt.id}
+                    className={`icon-choice-btn ${formData.icon === opt.id ? 'selected' : ''}`}
+                    onClick={() => setFormData((prev) => ({ ...prev, icon: opt.id }))}
+                    title={opt.label}
+                  >
+                    <IconComponent className="choice-heroicon" />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -239,7 +248,7 @@ function ProductForm({ onAddProduct }) {
         {/* Submit Button */}
         <div className="form-actions">
           <button type="submit" className="btn btn-primary">
-            <span>➕</span>
+            <PlusIcon className="btn-icon" />
             <span>Tambah ke Katalog</span>
           </button>
         </div>

@@ -1,5 +1,7 @@
 import React from 'react';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 function Footer() {
   return (
     <footer className="store-footer">
@@ -26,7 +28,7 @@ function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-copy">
-            © {new Date().getFullYear()} ONE 'O ONES. Built with React 19 & Vite.
+            © {CURRENT_YEAR} ONE 'O ONES. Built with React 19 & Vite.
           </p>
           <div className="footer-tags">
             <span className="footer-tag-item">State & Props</span>

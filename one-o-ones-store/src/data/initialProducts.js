@@ -7,7 +7,7 @@ export const initialProducts = [
     stock: 12,
     editionBadge: "Bold Edition",
     description: "Piringan hitam 180g audiophile gold-marbled dengan gatefold jacket eksklusif dan lyric booklet.",
-    icon: "🌌",
+    icon: "disc",
     themeColor: "amber",
   },
   {
@@ -18,7 +18,7 @@ export const initialProducts = [
     stock: 8,
     editionBadge: "Retro Pixel",
     description: "Vinyl berdesain hologram dengan 12 trek chiptune synthesizer dan cover art bergaya arcade retro.",
-    icon: "👾",
+    icon: "cube",
     themeColor: "cyan",
   },
   {
@@ -29,7 +29,7 @@ export const initialProducts = [
     stock: 5,
     editionBadge: "Bioluminescent",
     description: "Edisi swirl aqua laut dengan efek glow-in-the-dark pada vinyl sleeve dan art print bernomor seri.",
-    icon: "🌊",
+    icon: "globe",
     themeColor: "teal",
   },
   {
@@ -40,7 +40,7 @@ export const initialProducts = [
     stock: 20,
     editionBadge: "Vintage Tape",
     description: "Kaset pita analog C-60 smokey tint berisi demo rekaman live studio dan unreleased rehearsal tracks.",
-    icon: "📼",
+    icon: "cassette",
     themeColor: "purple",
   },
   {
@@ -51,7 +51,7 @@ export const initialProducts = [
     stock: 25,
     editionBadge: "Official Merch",
     description: "Kaos 240gsm 100% heavy cotton comb dengan sablon puff print logo ONE 'O ONES dan jadwal tur dunia.",
-    icon: "👕",
+    icon: "apparel",
     themeColor: "amber",
   },
   {
@@ -62,7 +62,7 @@ export const initialProducts = [
     stock: 14,
     editionBadge: "Limited Edition",
     description: "Hoodie fleece tebal bernuansa cyber-neon dengan bordir pixel font di lengan dan dada.",
-    icon: "⚡",
+    icon: "bolt",
     themeColor: "cyan",
   },
   {
@@ -73,7 +73,7 @@ export const initialProducts = [
     stock: 30,
     editionBadge: "Special Pack",
     description: "Set 4 pin enamel logam keras bergambar ikon lumba-lumba cyber dan gelombang suara analog.",
-    icon: "💎",
+    icon: "star",
     themeColor: "teal",
   },
 ];

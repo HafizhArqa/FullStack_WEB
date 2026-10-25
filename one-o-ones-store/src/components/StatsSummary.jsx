@@ -1,4 +1,10 @@
 import React from 'react';
+import {
+  MusicalNoteIcon,
+  ArchiveBoxIcon,
+  TagIcon,
+  RectangleStackIcon,
+} from '@heroicons/react/24/outline';
 
 function StatsSummary({ products }) {
   const totalProducts = products.length;
@@ -14,7 +20,7 @@ function StatsSummary({ products }) {
     <section className="stats-grid" aria-label="Ringkasan Statistik Katalog">
       <div className="stat-card stat-cyan">
         <div className="stat-icon-wrapper">
-          <span className="stat-icon">💿</span>
+          <MusicalNoteIcon className="stat-icon-svg" />
         </div>
         <div className="stat-details">
           <span className="stat-label">Total Produk</span>
@@ -25,7 +31,7 @@ function StatsSummary({ products }) {
 
       <div className="stat-card stat-amber">
         <div className="stat-icon-wrapper">
-          <span className="stat-icon">📦</span>
+          <ArchiveBoxIcon className="stat-icon-svg" />
         </div>
         <div className="stat-details">
           <span className="stat-label">Total Stok Fisik</span>
@@ -36,7 +42,7 @@ function StatsSummary({ products }) {
 
       <div className="stat-card stat-teal">
         <div className="stat-icon-wrapper">
-          <span className="stat-icon">🏷️</span>
+          <TagIcon className="stat-icon-svg" />
         </div>
         <div className="stat-details">
           <span className="stat-label">Rata-rata Harga</span>
@@ -47,7 +53,7 @@ function StatsSummary({ products }) {
 
       <div className="stat-card stat-purple">
         <div className="stat-icon-wrapper">
-          <span className="stat-icon">🎶</span>
+          <RectangleStackIcon className="stat-icon-svg" />
         </div>
         <div className="stat-details">
           <span className="stat-label">Kategori Aktif</span>

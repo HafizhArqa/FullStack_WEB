@@ -1081,6 +1081,9 @@
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .btn-card-delete:hover {
@@ -1208,3 +1211,174 @@
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
 }
+
+/* ============================================================
+   7. TAILWIND HEROICONS STYLES
+   ============================================================ */
+.btn-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  stroke-width: 2.2;
+}
+
+.btn-icon-sm {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  stroke-width: 2.2;
+}
+
+.counter-icon-svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--cyan-primary);
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+
+.guide-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.guide-title-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--amber-primary);
+  flex-shrink: 0;
+  stroke-width: 2.2;
+}
+
+.form-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.form-title-icon {
+  width: 1.65rem;
+  height: 1.65rem;
+  color: var(--cyan-primary);
+  flex-shrink: 0;
+  stroke-width: 2.2;
+}
+
+.alert-svg-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  stroke-width: 2.2;
+}
+
+.stat-icon-svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  stroke-width: 2;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover .stat-icon-svg {
+  transform: scale(1.12);
+}
+
+.stat-cyan .stat-icon-svg {
+  color: var(--cyan-primary);
+}
+
+.stat-amber .stat-icon-svg {
+  color: var(--amber-primary);
+}
+
+.stat-teal .stat-icon-svg {
+  color: var(--teal-primary);
+}
+
+.stat-purple .stat-icon-svg {
+  color: var(--purple-primary);
+}
+
+.search-svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--text-muted);
+  stroke-width: 2.2;
+}
+
+.clear-svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke-width: 2.5;
+}
+
+.empty-svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--cyan-primary);
+  opacity: 0.85;
+  stroke-width: 1.75;
+}
+
+.vinyl-heroicon {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 2;
+  color: var(--cyan-primary);
+}
+
+.theme-amber .vinyl-heroicon {
+  color: var(--amber-primary);
+}
+.theme-teal .vinyl-heroicon {
+  color: var(--teal-primary);
+}
+.theme-purple .vinyl-heroicon {
+  color: var(--purple-primary);
+}
+.theme-pink .vinyl-heroicon {
+  color: var(--pink-primary);
+}
+
+.cassette-heroicon {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke-width: 2;
+  color: var(--purple-primary);
+  margin-top: 2px;
+}
+
+.merch-heroicon {
+  width: 2.2rem;
+  height: 2.2rem;
+  stroke-width: 1.8;
+  color: var(--teal-primary);
+}
+
+.theme-amber .merch-heroicon {
+  color: var(--amber-primary);
+}
+.theme-cyan .merch-heroicon {
+  color: var(--cyan-primary);
+}
+.theme-pink .merch-heroicon {
+  color: var(--pink-primary);
+}
+
+.choice-heroicon {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke-width: 2;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.icon-choice-btn.selected .choice-heroicon {
+  color: #020617;
+  stroke-width: 2.4;
+}
+
+.icon-choice-btn:hover:not(.selected) .choice-heroicon {
+  color: var(--cyan-primary);
+}
+

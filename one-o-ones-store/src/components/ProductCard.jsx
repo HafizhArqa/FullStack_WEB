@@ -1,4 +1,6 @@
 import React from 'react';
+import { TrashIcon } from '@heroicons/react/24/outline';
+import ProductIcon from './ProductIcon';
 
 function ProductCard({ product, onDelete }) {
   const { id, name, category, price, stock, editionBadge, description, icon, themeColor } = product;
@@ -14,7 +16,9 @@ function ProductCard({ product, onDelete }) {
             <div className="vinyl-disc">
               <div className="vinyl-groove"></div>
               <div className="vinyl-center">
-                <span className="vinyl-icon">{icon || '💿'}</span>
+                <span className="vinyl-icon">
+                  <ProductIcon name={icon} category="Vinyl" className="vinyl-heroicon" />
+                </span>
                 <span className="vinyl-label">101 LP</span>
               </div>
             </div>
@@ -24,12 +28,16 @@ function ProductCard({ product, onDelete }) {
                 <div className="spool"></div>
                 <div className="spool"></div>
               </div>
-              <span className="cassette-icon">{icon || '📼'}</span>
+              <span className="cassette-icon">
+                <ProductIcon name={icon} category="Cassette" className="cassette-heroicon" />
+              </span>
               <span className="cassette-label">TAPE C-60</span>
             </div>
           ) : (
             <div className="merch-preview">
-              <span className="merch-icon">{icon || '✨'}</span>
+              <span className="merch-icon">
+                <ProductIcon name={icon} category={category} className="merch-heroicon" />
+              </span>
               <span className="merch-label">MERCH</span>
             </div>
           )}
@@ -67,7 +75,8 @@ function ProductCard({ product, onDelete }) {
             onClick={() => onDelete(id)}
             title={`Hapus ${name} dari katalog`}
           >
-            🗑️ Hapus
+            <TrashIcon className="btn-icon-sm" />
+            <span>Hapus</span>
           </button>
           <span className="item-id-badge">ID #{id.toString().slice(-4)}</span>
         </div>

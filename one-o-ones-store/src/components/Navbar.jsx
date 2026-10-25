@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArchiveBoxIcon } from '@heroicons/react/24/outline';
 
 function Navbar({ totalItems }) {
   return (
@@ -24,7 +25,7 @@ function Navbar({ totalItems }) {
         {/* Right Info */}
         <div className="navbar-actions">
           <div className="catalog-counter" title="Total item terdaftar di katalog">
-            <span className="counter-icon">📦</span>
+            <ArchiveBoxIcon className="counter-icon-svg" />
             <span className="counter-label">Total Katalog:</span>
             <span className="counter-value">{totalItems} Item</span>
           </div>

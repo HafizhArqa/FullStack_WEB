@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LightBulbIcon } from '@heroicons/react/24/outline';
 import Navbar from './components/Navbar';
 import StatsSummary from './components/StatsSummary';
 import ProductForm from './components/ProductForm';
@@ -69,7 +70,10 @@ function App() {
           {/* Kolom Informasi Panduan Singkat */}
           <aside className="guide-column">
             <div className="guide-card">
-              <h3 className="guide-title">💡 Petunjuk Interaksi Praktikum</h3>
+              <h3 className="guide-title">
+                <LightBulbIcon className="guide-title-icon" />
+                <span>Petunjuk Interaksi Praktikum</span>
+              </h3>
               <ul className="guide-list">
                 <li>
                   <strong>Tambah Data:</strong> Isi formulir di samping untuk menambahkan entitas produk baru. State array di <code>App.jsx</code> akan otomatis terupdate.

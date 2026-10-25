@@ -1,4 +1,12 @@
 import React, { useState } from 'react';
+import {
+  TrashIcon,
+  ArrowPathIcon,
+  MagnifyingGlassIcon,
+  XMarkIcon,
+  ArchiveBoxXMarkIcon,
+  SparklesIcon,
+} from '@heroicons/react/24/outline';
 import ProductCard from './ProductCard';
 
 function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll }) {
@@ -39,7 +47,8 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
               onClick={onClearAll}
               title="Kosongkan semua data untuk menguji conditional rendering"
             >
-              🧹 Kosongkan Semua Data
+              <TrashIcon className="btn-icon" />
+              <span>Kosongkan Semua Data</span>
             </button>
           )}
           <button
@@ -48,7 +57,8 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
             onClick={onResetInitialData}
             title="Muat ulang 7 produk merchandise default"
           >
-            🔄 Reset ke Data Awal
+            <ArrowPathIcon className="btn-icon" />
+            <span>Reset ke Data Awal</span>
           </button>
         </div>
       </div>
@@ -73,7 +83,9 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
 
         {/* Search Input */}
         <div className="search-box">
-          <span className="search-icon">🔍</span>
+          <span className="search-icon">
+            <MagnifyingGlassIcon className="search-svg" />
+          </span>
           <input
             type="text"
             placeholder="Cari vinyl, kaset, atau hoodie..."
@@ -89,7 +101,7 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
               onClick={() => setSearchKeyword('')}
               title="Hapus pencarian"
             >
-              ✕
+              <XMarkIcon className="clear-svg" />
             </button>
           )}
         </div>
@@ -99,7 +111,9 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
           "tampilkan teks 'Belum ada data [nama entitas Anda]' apabila daftar masih kosong" */}
       {products.length === 0 ? (
         <div className="empty-state-box" role="status">
-          <div className="empty-state-icon">💿</div>
+          <div className="empty-state-icon">
+            <ArchiveBoxXMarkIcon className="empty-svg" />
+          </div>
           <h3 className="empty-state-title">Belum ada data Produk Merchandise</h3>
           <p className="empty-state-text">
             Katalog saat ini masih kosong. Silakan gunakan formulir tambah di atas untuk menambahkan rilisan vinyl atau merchandise baru, atau klik tombol di bawah untuk memuat data sampel.
@@ -109,12 +123,15 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
             className="btn btn-primary"
             onClick={onResetInitialData}
           >
-            ✨ Muat Data Sampel Sekarang
+            <SparklesIcon className="btn-icon" />
+            <span>Muat Data Sampel Sekarang</span>
           </button>
         </div>
       ) : filteredProducts.length === 0 ? (
         <div className="empty-filter-box" role="status">
-          <div className="empty-filter-icon">🔎</div>
+          <div className="empty-filter-icon">
+            <MagnifyingGlassIcon className="empty-svg" />
+          </div>
           <h3>Tidak ada produk yang cocok</h3>
           <p>Tidak ditemukan produk untuk pencarian "<strong>{searchKeyword}</strong>" pada kategori <strong>{selectedCategory}</strong>.</p>
           <button
@@ -125,7 +142,8 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
               setSearchKeyword('');
             }}
           >
-            Reset Filter Pencarian
+            <ArrowPathIcon className="btn-icon" />
+            <span>Reset Filter Pencarian</span>
           </button>
         </div>
       ) : (
