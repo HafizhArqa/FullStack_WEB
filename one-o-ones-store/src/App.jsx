@@ -1,122 +1,106 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import Navbar from './components/Navbar';
+import StatsSummary from './components/StatsSummary';
+import ProductForm from './components/ProductForm';
+import ProductList from './components/ProductList';
+import Footer from './components/Footer';
+import { initialProducts } from './data/initialProducts';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  // State utama (Array) sesuai instruksi 5.a
+  const [products, setProducts] = useState(initialProducts);
+
+  // Handler: Tambah item baru dari form controlled component (instruksi 5.b)
+  const handleAddProduct = (newProduct) => {
+    setProducts((prevProducts) => [newProduct, ...prevProducts]);
+  };
+
+  // Handler: Hapus satu item produk berdasarkan ID unik
+  const handleDeleteProduct = (productId) => {
+    setProducts((prevProducts) =>
+      prevProducts.filter((product) => product.id !== productId)
+    );
+  };
+
+  // Handler: Reset ke data sampel awal
+  const handleResetInitialData = () => {
+    setProducts(initialProducts);
+  };
+
+  // Handler: Kosongkan semua data untuk demonstrasi conditional rendering (instruksi 5.c)
+  const handleClearAll = () => {
+    setProducts([]);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <div className="app-container">
+      {/* 1. Komponen Header / Navbar */}
+      <Navbar totalItems={products.length} />
+
+      {/* Konten Utama */}
+      <main className="main-content-layout">
+        {/* Banner Hero Pengantar */}
+        <section className="hero-banner">
+          <div className="hero-badge">
+            <span className="hero-pulse"></span>
+            <span>Rilisan Musik & Koleksi Eksklusif ONE 'O ONES</span>
+          </div>
+          <h2 className="hero-title">
+            Katalog Merchandise & Diskografi Artis
+          </h2>
+          <p className="hero-description">
+            Kelola data rilisan album fisik (Vinyl, Kaset Analog) dan merchandise tur resmi.
+            Aplikasi ini dibangun menggunakan <strong>React 19 Dasar</strong> dengan state interaktif,
+            controlled component form, dan render list dinamis.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        </section>
 
-      <div className="ticks"></div>
+        {/* 2. Komponen Ringkasan Statistik */}
+        <StatsSummary products={products} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        {/* Layout 2 Kolom untuk Form & Info Singkat */}
+        <div className="content-grid">
+          {/* 3. Komponen Form Tambah Data (Controlled Component) */}
+          <div className="form-column">
+            <ProductForm onAddProduct={handleAddProduct} />
+          </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          {/* Kolom Informasi Panduan Singkat */}
+          <aside className="guide-column">
+            <div className="guide-card">
+              <h3 className="guide-title">💡 Petunjuk Interaksi Praktikum</h3>
+              <ul className="guide-list">
+                <li>
+                  <strong>Tambah Data:</strong> Isi formulir di samping untuk menambahkan entitas produk baru. State array di <code>App.jsx</code> akan otomatis terupdate.
+                </li>
+                <li>
+                  <strong>Render List (.map):</strong> Setiap item dirender menggunakan komponen <code>ProductCard</code> dengan <code>key</code> unik dari <code>id</code> produk.
+                </li>
+                <li>
+                  <strong>Uji Conditional Rendering:</strong> Hapus semua produk atau klik tombol <em>"Kosongkan Semua Data"</em> pada katalog untuk melihat tampilan <code>"Belum ada data Produk Merchandise"</code>.
+                </li>
+                <li>
+                  <strong>Filter Kategori & Pencarian:</strong> Gunakan tab kategori dan kotak cari untuk menyaring rilisan secara instan.
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        {/* 4 & 5. Komponen Daftar Produk & Kartu Produk */}
+        <ProductList
+          products={products}
+          onDeleteProduct={handleDeleteProduct}
+          onResetInitialData={handleResetInitialData}
+          onClearAll={handleClearAll}
+        />
+      </main>
+
+      {/* 6. Komponen Footer */}
+      <Footer />
+    </div>
+  );
 }
 
-export default App
+export default App;
