@@ -2,24 +2,53 @@ import React, { useState } from 'react';
 import {
   PlusCircleIcon,
   PlusIcon,
+  PencilSquareIcon,
+  CheckIcon,
+  XMarkIcon,
   ExclamationTriangleIcon,
   CheckCircleIcon,
 } from '@heroicons/react/24/outline';
 import { ICON_OPTIONS } from '../data/iconOptions';
 
-function ProductForm({ onAddProduct }) {
-  const [formData, setFormData] = useState({
-    name: '',
-    category: 'Vinyl',
-    price: '',
-    stock: '',
-    editionBadge: 'Limited Edition',
-    description: '',
-    icon: 'disc',
-  });
+const EMPTY_FORM = {
+  name: '',
+  category: 'Vinyl',
+  price: '',
+  stock: '',
+  editionBadge: 'Limited Edition',
+  description: '',
+  icon: 'disc',
+};
 
+function getInitialFormState(editingProduct) {
+  if (!editingProduct) return EMPTY_FORM;
+
+  return {
+    name: editingProduct.name ?? '',
+    category: editingProduct.category ?? 'Vinyl',
+    price:
+      editingProduct.price !== undefined ? String(editingProduct.price) : '',
+    stock:
+      editingProduct.stock !== undefined ? String(editingProduct.stock) : '',
+    editionBadge: editingProduct.editionBadge ?? 'Official Release',
+    description: editingProduct.description ?? '',
+    icon: editingProduct.icon ?? 'disc',
+  };
+}
+
+function ProductForm({
+  onSaveProduct,
+  editingProduct,
+  onCancelEdit,
+  isSubmitting = false,
+}) {
+  const [formData, setFormData] = useState(() =>
+    getInitialFormState(editingProduct),
+  );
   const [formError, setFormError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+
+  const isEditMode = Boolean(editingProduct);
 
   // Handle generic controlled input changes
   const handleChange = (e) => {
@@ -31,11 +60,10 @@ function ProductForm({ onAddProduct }) {
     if (formError) setFormError('');
   };
 
-  // Handle form submission
-  const handleSubmit = (e) => {
+  // Handle form submission (CREATE / UPDATE via NestJS + Prisma)
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Validation
     if (!formData.name.trim()) {
       setFormError('Nama produk tidak boleh kosong!');
       return;
@@ -44,7 +72,7 @@ function ProductForm({ onAddProduct }) {
       setFormError('Harga produk harus berupa angka lebih dari 0!');
       return;
     }
-    if (!formData.stock || Number(formData.stock) < 0) {
+    if (formData.stock === '' || Number(formData.stock) < 0) {
       setFormError('Jumlah stok tidak boleh bernilai negatif!');
       return;
     }
@@ -53,15 +81,13 @@ function ProductForm({ onAddProduct }) {
       return;
     }
 
-    // Determine theme color based on category
     let themeColor = 'cyan';
     if (formData.category === 'Vinyl') themeColor = 'amber';
     else if (formData.category === 'Cassette') themeColor = 'purple';
     else if (formData.category === 'Apparel') themeColor = 'teal';
     else if (formData.category === 'Collectible') themeColor = 'pink';
 
-    const newProduct = {
-      id: Date.now(), // Unique key
+    const payload = {
       name: formData.name.trim(),
       category: formData.category,
       price: parseFloat(formData.price),
@@ -69,37 +95,59 @@ function ProductForm({ onAddProduct }) {
       editionBadge: formData.editionBadge.trim() || 'Official Release',
       description: formData.description.trim(),
       icon: formData.icon,
-      themeColor: themeColor,
+      themeColor,
     };
 
-    onAddProduct(newProduct);
+    try {
+      const saved = await onSaveProduct(payload, editingProduct?.id);
+      setFormError('');
 
-    // Reset Form
-    setFormData({
-      name: '',
-      category: 'Vinyl',
-      price: '',
-      stock: '',
-      editionBadge: 'Limited Edition',
-      description: '',
-      icon: 'disc',
-    });
-    setFormError('');
-    setSuccessMessage(`Berhasil menambahkan "${newProduct.name}" ke katalog!`);
-    setTimeout(() => setSuccessMessage(''), 3500);
+      if (!isEditMode) {
+        setFormData(EMPTY_FORM);
+        setSuccessMessage(
+          `Berhasil menyimpan "${saved.name}" (ID #${saved.id}) ke PostgreSQL!`,
+        );
+      } else {
+        setSuccessMessage(
+          `Berhasil memperbarui "${saved.name}" (ID #${saved.id}) di PostgreSQL!`,
+        );
+      }
+
+      setTimeout(() => setSuccessMessage(''), 4000);
+    } catch (error) {
+      setFormError(error.message || 'Gagal menyimpan data ke server.');
+    }
   };
 
   return (
-    <section className="form-card" aria-labelledby="form-heading">
+    <section
+      id="product-form-section"
+      className={`form-card ${isEditMode ? 'form-card-editing' : ''}`}
+      aria-labelledby="form-heading"
+    >
       <div className="form-header">
         <div className="form-title-wrap">
-          <span className="badge-tag">Entitas Data: Produk</span>
+          <span className={`badge-tag ${isEditMode ? 'badge-tag-amber' : ''}`}>
+            {isEditMode
+              ? `Mode Edit • PATCH /products/${editingProduct.id}`
+              : 'Entitas Prisma: Product • POST /products'}
+          </span>
           <h2 id="form-heading" className="form-title">
-            <PlusCircleIcon className="form-title-icon" />
-            <span>Tambah Produk Merchandise</span>
+            {isEditMode ? (
+              <PencilSquareIcon className="form-title-icon form-title-icon-amber" />
+            ) : (
+              <PlusCircleIcon className="form-title-icon" />
+            )}
+            <span>
+              {isEditMode
+                ? `Edit Produk #${editingProduct.id}`
+                : 'Tambah Produk Merchandise'}
+            </span>
           </h2>
           <p className="form-subtitle">
-            Input controlled component untuk menambah entitas rilisan fisik atau apparel artis ONE 'O ONES.
+            {isEditMode
+              ? 'Perubahan yang disimpan akan langsung diperbarui secara permanen di tabel products PostgreSQL.'
+              : 'Data yang dikirim melalui form ini akan disimpan permanen ke PostgreSQL lewat REST API NestJS + Prisma ORM.'}
           </p>
         </div>
       </div>
@@ -134,6 +182,7 @@ function ProductForm({ onAddProduct }) {
               onChange={handleChange}
               className="form-input"
               autoComplete="off"
+              disabled={isSubmitting}
             />
           </div>
 
@@ -148,6 +197,7 @@ function ProductForm({ onAddProduct }) {
               value={formData.category}
               onChange={handleChange}
               className="form-select"
+              disabled={isSubmitting}
             >
               <option value="Vinyl">Vinyl (Piringan Hitam)</option>
               <option value="Cassette">Cassette (Kaset Pita)</option>
@@ -169,6 +219,7 @@ function ProductForm({ onAddProduct }) {
               value={formData.editionBadge}
               onChange={handleChange}
               className="form-input"
+              disabled={isSubmitting}
             />
           </div>
 
@@ -187,6 +238,7 @@ function ProductForm({ onAddProduct }) {
               value={formData.price}
               onChange={handleChange}
               className="form-input"
+              disabled={isSubmitting}
             />
           </div>
 
@@ -204,6 +256,7 @@ function ProductForm({ onAddProduct }) {
               value={formData.stock}
               onChange={handleChange}
               className="form-input"
+              disabled={isSubmitting}
             />
           </div>
 
@@ -218,8 +271,11 @@ function ProductForm({ onAddProduct }) {
                     type="button"
                     key={opt.id}
                     className={`icon-choice-btn ${formData.icon === opt.id ? 'selected' : ''}`}
-                    onClick={() => setFormData((prev) => ({ ...prev, icon: opt.id }))}
+                    onClick={() =>
+                      setFormData((prev) => ({ ...prev, icon: opt.id }))
+                    }
                     title={opt.label}
+                    disabled={isSubmitting}
                   >
                     <IconComponent className="choice-heroicon" />
                   </button>
@@ -241,15 +297,41 @@ function ProductForm({ onAddProduct }) {
               value={formData.description}
               onChange={handleChange}
               className="form-textarea"
+              disabled={isSubmitting}
             ></textarea>
           </div>
         </div>
 
-        {/* Submit Button */}
+        {/* Submit & Cancel Buttons */}
         <div className="form-actions">
-          <button type="submit" className="btn btn-primary">
-            <PlusIcon className="btn-icon" />
-            <span>Tambah ke Katalog</span>
+          {isEditMode && (
+            <button
+              type="button"
+              className="btn btn-outline-muted"
+              onClick={onCancelEdit}
+              disabled={isSubmitting}
+            >
+              <XMarkIcon className="btn-icon" />
+              <span>Batal Edit</span>
+            </button>
+          )}
+          <button
+            type="submit"
+            className={`btn ${isEditMode ? 'btn-amber' : 'btn-primary'}`}
+            disabled={isSubmitting}
+          >
+            {isEditMode ? (
+              <CheckIcon className="btn-icon" />
+            ) : (
+              <PlusIcon className="btn-icon" />
+            )}
+            <span>
+              {isSubmitting
+                ? 'Menyimpan...'
+                : isEditMode
+                  ? 'Simpan Perubahan'
+                  : 'Tambah ke PostgreSQL'}
+            </span>
           </button>
         </div>
       </form>

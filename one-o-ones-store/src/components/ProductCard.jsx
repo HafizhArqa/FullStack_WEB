@@ -1,14 +1,27 @@
 import React from 'react';
-import { TrashIcon } from '@heroicons/react/24/outline';
+import { PencilSquareIcon, TrashIcon } from '@heroicons/react/24/outline';
 import ProductIcon from './ProductIcon';
 
-function ProductCard({ product, onDelete }) {
-  const { id, name, category, price, stock, editionBadge, description, icon, themeColor } = product;
+function ProductCard({ product, onEdit, onDelete, isEditing = false }) {
+  const {
+    id,
+    name,
+    category,
+    price,
+    stock,
+    editionBadge,
+    description,
+    icon,
+    themeColor,
+  } = product;
 
   const isLowStock = stock < 8;
 
   return (
-    <article className={`product-card-item theme-${themeColor || 'cyan'}`} aria-label={name}>
+    <article
+      className={`product-card-item theme-${themeColor || 'cyan'} ${isEditing ? 'card-is-editing' : ''}`}
+      aria-label={name}
+    >
       {/* Visual Artwork Container */}
       <div className="card-artwork">
         <div className="artwork-disc-wrapper">
@@ -17,7 +30,11 @@ function ProductCard({ product, onDelete }) {
               <div className="vinyl-groove"></div>
               <div className="vinyl-center">
                 <span className="vinyl-icon">
-                  <ProductIcon name={icon} category="Vinyl" className="vinyl-heroicon" />
+                  <ProductIcon
+                    name={icon}
+                    category="Vinyl"
+                    className="vinyl-heroicon"
+                  />
                 </span>
                 <span className="vinyl-label">101 LP</span>
               </div>
@@ -29,14 +46,22 @@ function ProductCard({ product, onDelete }) {
                 <div className="spool"></div>
               </div>
               <span className="cassette-icon">
-                <ProductIcon name={icon} category="Cassette" className="cassette-heroicon" />
+                <ProductIcon
+                  name={icon}
+                  category="Cassette"
+                  className="cassette-heroicon"
+                />
               </span>
               <span className="cassette-label">TAPE C-60</span>
             </div>
           ) : (
             <div className="merch-preview">
               <span className="merch-icon">
-                <ProductIcon name={icon} category={category} className="merch-heroicon" />
+                <ProductIcon
+                  name={icon}
+                  category={category}
+                  className="merch-heroicon"
+                />
               </span>
               <span className="merch-label">MERCH</span>
             </div>
@@ -61,7 +86,9 @@ function ProductCard({ product, onDelete }) {
             <span className="currency">$</span>
             <span className="amount">{Number(price).toFixed(2)}</span>
           </div>
-          <div className={`stock-status ${isLowStock ? 'stock-low' : 'stock-ok'}`}>
+          <div
+            className={`stock-status ${isLowStock ? 'stock-low' : 'stock-ok'}`}
+          >
             <span className="stock-dot"></span>
             <span>{stock > 0 ? `Sisa: ${stock} pcs` : 'Habis'}</span>
           </div>
@@ -69,16 +96,27 @@ function ProductCard({ product, onDelete }) {
 
         {/* Card Actions */}
         <div className="card-footer-actions">
-          <button
-            type="button"
-            className="btn-card-delete"
-            onClick={() => onDelete(id)}
-            title={`Hapus ${name} dari katalog`}
-          >
-            <TrashIcon className="btn-icon-sm" />
-            <span>Hapus</span>
-          </button>
-          <span className="item-id-badge">ID #{id.toString().slice(-4)}</span>
+          <div className="card-btn-group">
+            <button
+              type="button"
+              className="btn-card-edit"
+              onClick={() => onEdit(product)}
+              title={`Edit ${name}`}
+            >
+              <PencilSquareIcon className="btn-icon-sm" />
+              <span>Edit</span>
+            </button>
+            <button
+              type="button"
+              className="btn-card-delete"
+              onClick={() => onDelete(id)}
+              title={`Hapus ${name} dari PostgreSQL`}
+            >
+              <TrashIcon className="btn-icon-sm" />
+              <span>Hapus</span>
+            </button>
+          </div>
+          <span className="item-id-badge">ID #{id}</span>
         </div>
       </div>
     </article>

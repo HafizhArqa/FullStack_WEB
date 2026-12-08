@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   TrashIcon,
   ArrowPathIcon,
@@ -6,66 +6,92 @@ import {
   XMarkIcon,
   ArchiveBoxXMarkIcon,
   SparklesIcon,
+  ExclamationCircleIcon,
 } from '@heroicons/react/24/outline';
 import ProductCard from './ProductCard';
 
-function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll }) {
-  const [selectedCategory, setSelectedCategory] = useState('Semua');
-  const [searchKeyword, setSearchKeyword] = useState('');
-
+function ProductList({
+  products,
+  totalInDatabase,
+  selectedCategory,
+  onCategoryChange,
+  searchKeyword,
+  onSearchChange,
+  lowStockOnly,
+  onToggleLowStock,
+  onEditProduct,
+  editingProductId,
+  onDeleteProduct,
+  onSeedSampleData,
+  onClearAll,
+  onRefresh,
+  isLoading,
+  isBusy,
+}) {
   const categories = ['Semua', 'Vinyl', 'Cassette', 'Apparel', 'Collectible'];
-
-  // Filter products based on active category & search keyword
-  const filteredProducts = products.filter((item) => {
-    const matchesCategory = selectedCategory === 'Semua' || item.category === selectedCategory;
-    const matchesSearch = item.name.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-                          item.description.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-                          item.editionBadge.toLowerCase().includes(searchKeyword.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const hasActiveFilter =
+    selectedCategory !== 'Semua' ||
+    Boolean(searchKeyword.trim()) ||
+    lowStockOnly;
 
   return (
     <section className="catalog-section" aria-labelledby="catalog-heading">
       {/* Catalog Controls Header */}
       <div className="catalog-header-bar">
         <div>
-          <span className="badge-tag">Katalog Toko</span>
+          <span className="badge-tag">Katalog Database PostgreSQL</span>
           <h2 id="catalog-heading" className="catalog-heading">
             Daftar Rilisan & Merchandise
           </h2>
           <p className="catalog-subheading">
-            Koleksi fisik resmi ONE 'O ONES ({products.length} total entitas terdata)
+            Menampilkan {products.length} dari {totalInDatabase} produk tersimpan di tabel <code>products</code>
           </p>
         </div>
 
         {/* Global Catalog Quick Actions */}
         <div className="catalog-quick-actions">
-          {products.length > 0 && (
+          <button
+            type="button"
+            className="btn btn-outline-cyan"
+            onClick={onRefresh}
+            disabled={isLoading || isBusy}
+            title="Muat ulang data terbaru dari PostgreSQL"
+          >
+            <ArrowPathIcon className="btn-icon" />
+            <span>Refresh DB</span>
+          </button>
+
+          {totalInDatabase === 0 && (
+            <button
+              type="button"
+              className="btn btn-outline-cyan"
+              onClick={onSeedSampleData}
+              disabled={isLoading || isBusy}
+              title="Tambahkan 7 produk sampel ke PostgreSQL"
+            >
+              <SparklesIcon className="btn-icon" />
+              <span>Isi Data Sampel</span>
+            </button>
+          )}
+
+          {totalInDatabase > 0 && (
             <button
               type="button"
               className="btn btn-outline-danger"
               onClick={onClearAll}
-              title="Kosongkan semua data untuk menguji conditional rendering"
+              disabled={isLoading || isBusy}
+              title="Hapus semua produk untuk menguji kondisi kosong"
             >
               <TrashIcon className="btn-icon" />
-              <span>Kosongkan Semua Data</span>
+              <span>Kosongkan DB</span>
             </button>
           )}
-          <button
-            type="button"
-            className="btn btn-outline-cyan"
-            onClick={onResetInitialData}
-            title="Muat ulang 7 produk merchandise default"
-          >
-            <ArrowPathIcon className="btn-icon" />
-            <span>Reset ke Data Awal</span>
-          </button>
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
+      {/* Filter and Search Bar (Query WHERE ke Backend Prisma) */}
       <div className="filter-search-container">
-        {/* Category Pills */}
+        {/* Category Pills + Low Stock Toggle */}
         <div className="category-tabs" role="tablist" aria-label="Filter Kategori">
           {categories.map((cat) => (
             <button
@@ -74,11 +100,20 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
               role="tab"
               aria-selected={selectedCategory === cat}
               className={`category-tab-btn ${selectedCategory === cat ? 'active' : ''}`}
-              onClick={() => setSelectedCategory(cat)}
+              onClick={() => onCategoryChange(cat)}
             >
               {cat}
             </button>
           ))}
+          <button
+            type="button"
+            className={`category-tab-btn tab-low-stock ${lowStockOnly ? 'active-warning' : ''}`}
+            onClick={onToggleLowStock}
+            title="Filter query Prisma: WHERE stock < 8"
+          >
+            <ExclamationCircleIcon className="btn-icon-sm" />
+            <span>Stok &lt; 8</span>
+          </button>
         </div>
 
         {/* Search Input */}
@@ -88,9 +123,9 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
           </span>
           <input
             type="text"
-            placeholder="Cari vinyl, kaset, atau hoodie..."
+            placeholder="Cari via Prisma WHERE..."
             value={searchKeyword}
-            onChange={(e) => setSearchKeyword(e.target.value)}
+            onChange={(e) => onSearchChange(e.target.value)}
             className="search-input"
             aria-label="Cari produk"
           />
@@ -98,7 +133,7 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
             <button
               type="button"
               className="clear-search-btn"
-              onClick={() => setSearchKeyword('')}
+              onClick={() => onSearchChange('')}
               title="Hapus pencarian"
             >
               <XMarkIcon className="clear-svg" />
@@ -107,39 +142,57 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
         </div>
       </div>
 
-      {/* CONDITIONAL RENDERING UTAMA SESUAI INSTRUKSI SOAL:
-          "tampilkan teks 'Belum ada data [nama entitas Anda]' apabila daftar masih kosong" */}
-      {products.length === 0 ? (
+      {/* Content Area */}
+      {isLoading ? (
+        <div className="loading-state-box" role="status">
+          <div className="loading-spinner"></div>
+          <p>Mengambil data produk dari PostgreSQL melalui NestJS + Prisma...</p>
+        </div>
+      ) : totalInDatabase === 0 ? (
         <div className="empty-state-box" role="status">
           <div className="empty-state-icon">
             <ArchiveBoxXMarkIcon className="empty-svg" />
           </div>
-          <h3 className="empty-state-title">Belum ada data Produk Merchandise</h3>
+          <h3 className="empty-state-title">
+            Belum ada data Produk Merchandise
+          </h3>
           <p className="empty-state-text">
-            Katalog saat ini masih kosong. Silakan gunakan formulir tambah di atas untuk menambahkan rilisan vinyl atau merchandise baru, atau klik tombol di bawah untuk memuat data sampel.
+            Tabel <code>products</code> di PostgreSQL saat ini kosong. Tambahkan produk baru melalui formulir di atas atau muat 7 produk sampel ke database.
           </p>
           <button
             type="button"
             className="btn btn-primary"
-            onClick={onResetInitialData}
+            onClick={onSeedSampleData}
+            disabled={isBusy}
           >
             <SparklesIcon className="btn-icon" />
-            <span>Muat Data Sampel Sekarang</span>
+            <span>{isBusy ? 'Menyimpan...' : 'Muat Data Sampel ke PostgreSQL'}</span>
           </button>
         </div>
-      ) : filteredProducts.length === 0 ? (
+      ) : products.length === 0 && hasActiveFilter ? (
         <div className="empty-filter-box" role="status">
           <div className="empty-filter-icon">
             <MagnifyingGlassIcon className="empty-svg" />
           </div>
           <h3>Tidak ada produk yang cocok</h3>
-          <p>Tidak ditemukan produk untuk pencarian "<strong>{searchKeyword}</strong>" pada kategori <strong>{selectedCategory}</strong>.</p>
+          <p>
+            Query filter tidak menemukan data untuk kategori{' '}
+            <strong>{selectedCategory}</strong>
+            {searchKeyword ? (
+              <>
+                {' '}
+                dengan kata kunci "<strong>{searchKeyword}</strong>"
+              </>
+            ) : null}
+            {lowStockOnly ? ' (stok < 8)' : ''}.
+          </p>
           <button
             type="button"
             className="btn btn-outline-cyan"
             onClick={() => {
-              setSelectedCategory('Semua');
-              setSearchKeyword('');
+              onCategoryChange('Semua');
+              onSearchChange('');
+              if (lowStockOnly) onToggleLowStock();
             }}
           >
             <ArrowPathIcon className="btn-icon" />
@@ -147,13 +200,14 @@ function ProductList({ products, onDeleteProduct, onResetInitialData, onClearAll
           </button>
         </div>
       ) : (
-        /* Render List dengan .map() dan unique key */
         <div className="product-grid">
-          {filteredProducts.map((product) => (
+          {products.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
+              onEdit={onEditProduct}
               onDelete={onDeleteProduct}
+              isEditing={editingProductId === product.id}
             />
           ))}
         </div>

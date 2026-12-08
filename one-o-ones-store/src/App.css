@@ -1382,3 +1382,355 @@
   color: var(--cyan-primary);
 }
 
+
+/* ============================================================
+   8. BAB 10 FULLSTACK ENHANCEMENTS (STATUS, EDIT MODE, STATS, MOBILE)
+   ============================================================ */
+.navbar-pill.status-connected .pill-dot {
+  background-color: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.navbar-pill.status-loading .pill-dot {
+  background-color: var(--amber-primary);
+  box-shadow: 0 0 8px var(--amber-primary);
+}
+
+.navbar-pill.status-offline {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.navbar-pill.status-offline .pill-dot {
+  background-color: #f87171;
+  box-shadow: 0 0 8px #f87171;
+}
+
+.api-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+  font-size: 0.9rem;
+}
+
+.api-error-content {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+.stats-wrapper {
+  margin-bottom: 2.5rem;
+}
+
+.stats-wrapper .stats-grid {
+  margin-bottom: 1rem;
+}
+
+.category-stats-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--border-subtle);
+}
+
+.stats-strip-title {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--cyan-primary);
+  font-weight: 600;
+}
+
+.stats-strip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stats-chip {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  background: #090e1a;
+  border: 1px solid var(--border-subtle);
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+}
+
+.stats-chip strong {
+  color: #ffffff;
+}
+
+.form-card-editing {
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: 0 10px 30px rgba(251, 191, 36, 0.12);
+}
+
+.badge-tag-amber {
+  color: var(--amber-primary);
+}
+
+.form-title-icon-amber {
+  color: var(--amber-primary);
+}
+
+.form-actions {
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-amber {
+  background: var(--amber-primary);
+  color: #020617;
+  box-shadow: 0 4px 14px var(--amber-glow);
+}
+
+.btn-amber:hover {
+  background: #fcd34d;
+  transform: translateY(-2px);
+}
+
+.btn-outline-muted {
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.btn-outline-muted:hover {
+  background: rgba(148, 163, 184, 0.12);
+  color: #ffffff;
+}
+
+.card-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-card-edit {
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  color: #67e8f9;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.4rem 0.78rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-card-edit:hover {
+  background: var(--cyan-primary);
+  color: #020617;
+  border-color: var(--cyan-primary);
+}
+
+.card-is-editing {
+  border-color: var(--amber-primary);
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35);
+}
+
+.tab-low-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-color: rgba(251, 146, 60, 0.35);
+  color: #fdba74;
+}
+
+.tab-low-stock.active-warning {
+  background: #f97316;
+  color: #020617;
+  border-color: #f97316;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.45);
+}
+
+.catalog-subheading code,
+.empty-state-text code {
+  background: #090e1a;
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  color: var(--cyan-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+}
+
+.loading-state-box {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.loading-spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid rgba(34, 211, 238, 0.2);
+  border-top-color: var(--cyan-primary);
+  animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   9. MOBILE & TABLET RESPONSIVENESS (DESKTOP + MOBILE SS READY)
+   ============================================================ */
+@media (max-width: 900px) {
+  .navbar-content {
+    flex-wrap: wrap;
+    padding: 0.85rem 1rem;
+  }
+
+  .navbar-pill {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-content-layout {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .navbar-brand {
+    gap: 0.65rem;
+  }
+
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.64rem;
+  }
+
+  .catalog-counter {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .counter-label {
+    display: none;
+  }
+
+  .pill-text {
+    font-size: 0.72rem;
+  }
+
+  .hero-banner {
+    padding: 1.5rem 0.25rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 1.6rem;
+    line-height: 1.25;
+  }
+
+  .hero-description {
+    font-size: 0.9rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 0.95rem;
+    gap: 0.75rem;
+  }
+
+  .stat-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .stat-icon-svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .stat-number {
+    font-size: 1.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .stat-desc {
+    font-size: 0.68rem;
+  }
+
+  .form-card,
+  .guide-card {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .catalog-heading {
+    font-size: 1.35rem;
+  }
+
+  .catalog-quick-actions {
+    width: 100%;
+  }
+
+  .catalog-quick-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+}
